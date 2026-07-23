@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUE · 20 Years of Impact — Faculty Landing Mockup (Faculty of Pharmacy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   FUE · 20th ANNIVERSARY — FACULTY ACHIEVEMENT SHOWCASE
+   Master template mockup · Faculty of Pharmacy instance
+   Purpose: CELEBRATE 20 years of impact & achievement (not admissions)
+   Shared shell + per-faculty ACCENT token (swap --accent to re-skin)
+   ===================================================================== */
+:root{
+  --accent:#962025; --accent-dark:#6e0002; --accent-deep:#4f0e0c; --accent-soft:#f5e9ea;
+  --gold:#b58a25; --gold-2:#c49728; --gold-lite:#e6c46a;
+  --navy:#0a2445; --ink:#17120f; --paper:#ffffff; --mist:#f4f2f0; --mist-2:#eceae7;
+  --line:#e3ded9; --wire:#cfc9c2; --wire-fill:#e8e4df; --wire-ink:#8c857d;
+  --shadow:0 24px 60px -24px rgba(30,10,12,.45); --radius:16px;
+  font-synthesis:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3,h4{margin:0;line-height:1.08;text-transform:uppercase}
+.serif{font-family:'Playfair Display',serif;text-transform:none;font-style:italic}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ============ CONTROL BAR (mockup chrome) ============ */
+.controls{position:sticky;top:0;z-index:1000;background:#100b0c;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:12px 28px}
+.controls .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;font-size:14px;text-transform:uppercase}
+.controls .brand .dot{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--gold));display:grid;place-items:center;font-size:12px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:#cfc7c4;font:inherit;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.25s}
+.seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:0 4px 14px -4px var(--accent)}
+.swatches{display:flex;align-items:center;gap:8px;font-size:11px;color:#b3aca9;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.sw{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.25);transition:.2s}
+.sw:hover{transform:scale(1.15)}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.hint{font-size:11px;color:#9c9491;letter-spacing:.3px;line-height:1.5}
+
+/* annotation */
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid #e7c9cb;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.flag b{background:var(--accent);color:#fff;border-radius:4px;padding:1px 7px;font-size:10px}
+.note{font-size:12.5px;color:var(--wire-ink);max-width:660px;margin:10px 0 0;line-height:1.5}
+
+/* ==================== WIREFRAME ==================== */
+.wf{background:#faf9f7}
+.wf section{padding:52px 0;border-bottom:1px dashed var(--wire)}
+.wf .box{background:var(--wire-fill);border:1.5px dashed var(--wire);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--wire-ink);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:14px;min-height:54px}
+.wf .barline{height:12px;background:var(--wire-fill);border-radius:6px;margin:8px 0}
+.wf .barline.sh{width:60%}.wf .barline.md{width:80%}.wf .barline.lg{width:100%}
+.wf .grid{display:grid;gap:16px}
+.wf h3.wt{font-size:20px;color:#5f5850;margin-bottom:6px}
+.wf .row{display:flex;gap:16px;flex-wrap:wrap}
+.wf .tl{display:flex;align-items:center;gap:0;margin-top:6px}
+.wf .tl .dot{width:16px;height:16px;border-radius:50%;background:var(--wire);flex:none}
+.wf .tl .seg2{height:3px;background:var(--wire);flex:1}
+
+/* ==================== STYLED PREVIEW ==================== */
+.pv{display:none}
+body.mode-preview .wf{display:none}
+body.mode-preview .pv{display:block}
+body.mode-wire .pv{display:none}
+
+.nav{position:sticky;top:52px;z-index:60;background:rgba(20,12,10,.86);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;height:64px;gap:26px}
+.nav .logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px;font-size:14px}
+.nav .logo .mk{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0 0 0 auto;padding:0}
+.nav ul a{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;opacity:.82;transition:.2s;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--gold);transition:.3s}
+.nav ul a:hover{opacity:1}.nav ul a:hover::after{width:100%}
+.nav .cta{border:1.5px solid var(--gold);color:var(--gold-lite);border-radius:999px;padding:9px 18px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;transition:.25s}
+.nav .cta:hover{background:var(--gold);color:#231a06}
+
+/* hero — celebratory */
+.hero{position:relative;min-height:700px;display:flex;align-items:center;color:#fff;overflow:hidden;text-align:center;
+  background:radial-gradient(130% 120% at 50% 0%, #7c161b 0%, var(--accent-dark) 42%, var(--accent-deep) 100%)}
+.hero .photo{position:absolute;inset:0;opacity:.5;background:
+  linear-gradient(0deg,rgba(25,5,7,.95),rgba(25,5,7,.35)),
+  repeating-linear-gradient(135deg,#5c1116 0 2px,transparent 2px 30px)}
+.hero .rays{position:absolute;inset:0;background:conic-gradient(from 180deg at 50% -10%, transparent, rgba(230,196,106,.12), transparent 30%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.emblem{width:132px;height:132px;margin:0 auto 26px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;position:relative;background:rgba(0,0,0,.25)}
+.emblem::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(230,196,106,.55)}
+.emblem .yy{font-family:'Playfair Display',serif;font-weight:700;font-size:54px;color:var(--gold-lite);line-height:1}
+.emblem .yy small{display:block;font-family:'Montserrat';font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:#fff;margin-top:2px}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold-lite);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,80px);font-weight:900;letter-spacing:-.5px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.hero h1 span{display:block;color:#fff}
+.hero .years-line{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2.6vw,30px);color:var(--gold-lite);margin-top:14px}
+.hero .tag{font-size:clamp(16px,2vw,21px);font-weight:300;text-transform:none;max-width:600px;margin:22px auto 34px;color:#f3e7e2}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:15px 30px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;border:1.5px solid transparent;transition:.25s}
+.btn.solid{background:var(--gold);color:#231a06}
+.btn.solid:hover{background:#fff;transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* impact numbers */
+.stats{background:var(--ink);color:#fff;position:relative}
+.stats::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.stats .cap{text-align:center;padding:44px 0 6px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-lite);font-weight:700}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:8px}
+.stat{padding:26px 24px 46px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:54px;font-weight:900;color:var(--gold-2);line-height:1;letter-spacing:-1px}
+.stat .n small{font-size:26px}
+.stat .l{font-size:12.5px;color:#d8d1ce;margin-top:12px;text-transform:none;line-height:1.45}
+
+.sec{padding:96px 0}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--gold)}
+.h-sec{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.5px}
+.h-sec b{color:var(--accent)}
+.lead{font-size:18px;font-weight:300;color:#5a534d;text-transform:none;max-width:640px;margin-top:18px;line-height:1.65}
+.center{text-align:center}.center .eyebrow{justify-content:center}.center .lead{margin-left:auto;margin-right:auto}
+
+/* legacy about */
+.about{background:var(--paper)}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.video{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:linear-gradient(135deg,#2a2320,#4a3f39);display:grid;place-items:center}
+.video .txt{position:absolute;left:20px;bottom:16px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:2px;font-weight:800}
+.video .play{width:82px;height:82px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:.3s}
+.video:hover .play{transform:scale(1.08);background:var(--gold)}
+.video .play::after{content:"";border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+
+/* MILESTONE TIMELINE — signature section */
+.timeline{background:var(--mist);position:relative}
+.tl-track{position:relative;margin-top:56px;padding-left:0}
+.tl-track::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--gold));transform:translateX(-50%)}
+.mile{position:relative;width:50%;padding:0 46px 46px;box-sizing:border-box}
+.mile:nth-child(odd){left:0;text-align:right}
+.mile:nth-child(even){left:50%;text-align:left}
+.mile .yr{font-family:'Playfair Display',serif;font-weight:700;font-size:30px;color:var(--accent)}
+.mile h4{font-size:16px;font-weight:800;text-transform:none;margin:4px 0 6px}
+.mile p{font-size:14px;color:#655d57;text-transform:none;line-height:1.55}
+.mile::after{content:"";position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--mist);box-shadow:0 0 0 2px var(--accent)}
+.mile:nth-child(odd)::after{right:-9px}
+.mile:nth-child(even)::after{left:-9px}
+
+/* recognition cards */
+.accred{background:var(--paper)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.card{background:var(--paper);border-radius:var(--radius);padding:34px 30px;border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(30,10,12,.4);transition:.3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card .ic{width:56px;height:56px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:18px;margin-bottom:20px}
+.card h4{font-size:19px;font-weight:800;text-transform:none;color:var(--ink)}
+.card .sub{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.5px;margin:6px 0 12px;text-transform:uppercase}
+.card p{font-size:14px;color:#655d57;text-transform:none;line-height:1.6}
+
+/* faculty & research honors */
+.research{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.research::after{content:"";position:absolute;right:-140px;top:-120px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(181,138,37,.22),transparent 70%)}
+.research .h-sec b{color:var(--gold-2)}.research .lead{color:#cdd6e4}
+.honors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;position:relative;z-index:2}
+.honor{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px 24px}
+.honor .tagm{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold-lite);margin-bottom:10px}
+.honor h4{font-size:17px;font-weight:800;text-transform:none;margin-bottom:6px}
+.honor p{font-size:13px;color:#c7cfdb;text-transform:none;line-height:1.55}
+.rband{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
+.rband .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:600;text-transform:none;color:#e9edf3}
+.rband .chip b{color:var(--gold-2)}
+
+/* partnerships */
+.part{background:var(--paper)}
+.part .grid{display:grid;grid-template-columns:1.4fr .9fr;gap:56px;align-items:center}
+.rank{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#231a06;border-radius:var(--radius);padding:36px 30px;text-align:center}
+.rank .big{font-size:52px;font-weight:900;line-height:1}
+.rank p{text-transform:none;font-weight:700;margin-top:8px;font-size:13px}
+.logos{display:flex;gap:20px;flex-wrap:wrap;margin-top:44px}
+.logos .lg{flex:1;min-width:120px;height:74px;border-radius:10px;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;color:#a79f97;font-size:11px;font-weight:800;letter-spacing:1px}
+
+/* signature differentiator */
+.diff{background:linear-gradient(135deg,var(--accent-deep),var(--accent-dark));color:#fff;overflow:hidden}
+.diff .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.diff .shot{aspect-ratio:4/3;border-radius:var(--radius);background:linear-gradient(135deg,rgba(0,0,0,.35),transparent),repeating-linear-gradient(45deg,#6d1418 0 3px,transparent 3px 30px);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:800;font-size:12px;letter-spacing:1.5px}
+.diff .kicker{display:inline-block;background:var(--gold);color:#231a06;font-weight:900;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;margin-bottom:20px}
+.diff .h-sec{color:#fff}
+.diff ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.diff ul li{padding-left:30px;position:relative;text-transform:none;color:#f1e2df;font-size:15px}
+.diff ul li::before{content:"✚";position:absolute;left:0;color:var(--gold-2);font-weight:900}
+
+/* alumni */
+.alum{background:var(--mist)}
+.alum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px}
+.person{background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:.3s}
+.person:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.person .ph{aspect-ratio:1;background:linear-gradient(135deg,#d9d2cb,#efe9e3);display:grid;place-items:center;color:#a79f97;font-size:11px;font-weight:800;letter-spacing:1px}
+.person .bd{padding:20px}
+.person .yr{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.person h4{font-size:16px;font-weight:800;text-transform:none;margin:4px 0 6px}
+.person p{font-size:13px;color:#6a625c;text-transform:none;line-height:1.5}
+
+/* gallery */
+.gal{background:var(--ink);color:#fff}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;margin-top:44px}
+.gal-grid .g{background:linear-gradient(135deg,#3a322e,#241d1a);border-radius:12px;display:grid;place-items:center;color:rgba(255,255,255,.35);font-size:11px;font-weight:800;letter-spacing:1px;transition:.3s;cursor:pointer}
+.gal-grid .g:hover{transform:scale(1.02);color:var(--gold-2)}
+.gal-grid .g.tall{grid-row:span 2}.gal-grid .g.wide{grid-column:span 2}
+
+/* closing celebration */
+.closing{background:radial-gradient(130% 120% at 50% 0%, #7c161b, var(--accent-dark) 55%, var(--accent-deep));color:#fff;text-align:center}
+.closing .serif{font-size:clamp(26px,3.4vw,40px);color:var(--gold-lite);margin-bottom:14px}
+.closing .h-sec{color:#fff}
+.closing .btn.solid{margin-top:28px}
+.foot{background:#0c0809;color:#8b8380;padding:56px 0 22px}
+.foot .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.foot h5{color:#fff;font-size:13px;letter-spacing:1px;margin-bottom:16px}
+.foot a{display:block;font-size:13px;color:#8b8380;padding:5px 0;text-transform:none}
+.foot a:hover{color:var(--gold-2)}
+.foot .bot{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:18px;font-size:12px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.16,.72,.29,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .stats .row{grid-template-columns:repeat(2,1fr)}
+  .about .grid,.part .grid,.diff .grid{grid-template-columns:1fr}
+  .cards3,.alum-grid,.honors{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+  .tl-track::before{left:12px}
+  .mile{width:100%;left:0!important;text-align:left!important;padding-left:40px;padding-right:0}
+  .mile::after{left:3px!important;right:auto!important}
+}
+@media(max-width:560px){.cards3,.alum-grid,.honors{grid-template-columns:1fr}.foot .grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="mode-wire">
+
+<!-- ============ MOCKUP CONTROL BAR ============ -->
+<div class="controls">
+  <div class="brand"><span class="dot">F</span> FUE&nbsp;·&nbsp;20 Years of Impact — Faculty Showcase Template</div>
+  <div style="flex:1"></div>
+  <div class="seg">
+    <button id="btnWire" class="on" onclick="setMode('wire')">◱ Wireframe</button>
+    <button id="btnPrev" onclick="setMode('preview')">◆ Styled Preview</button>
+  </div>
+  <div class="swatches" title="Per-faculty accent — layout stays identical">
+    Accent:
+    <span class="sw on" style="background:#962025" onclick="setAccent(this,'#962025','#6e0002','#4f0e0c','#f5e9ea')" title="Pharmacy"></span>
+    <span class="sw" style="background:#1b4a7a" onclick="setAccent(this,'#1b4a7a','#0f3358','#0a2540','#e8eff6')" title="Engineering"></span>
+    <span class="sw" style="background:#1f7a5c" onclick="setAccent(this,'#1f7a5c','#125a41','#0c3d2c','#e6f4ee')" title="Health"></span>
+    <span class="sw" style="background:#7a3d9c" onclick="setAccent(this,'#7a3d9c','#5a2879','#3f1b55','#f1e9f6')" title="Arts"></span>
+    <span class="sw" style="background:#b5701f" onclick="setAccent(this,'#b5701f','#8a5313','#5f390d','#f7eede')" title="Business"></span>
+  </div>
+</div>
+<div class="controls" style="padding-top:0;padding-bottom:10px;border:0">
+  <div class="hint">▸ Purpose: a <b style="color:#e6c46a">20th-anniversary celebration of the faculty's achievements</b> — legacy, milestones, recognition, research &amp; alumni impact (not an admissions funnel). <b style="color:#cfc7c4">Wireframe</b> = structure; <b style="color:#cfc7c4">Styled Preview</b> = visual direction. Swatches re-skin the identical layout for the other 5 faculties.</div>
+</div>
+
+<!-- ============================ WIREFRAME =========================== -->
+<div class="wf">
+
+  <section style="padding:26px 0"><div class="wrap">
+    <div class="flag"><b>NAV</b> Sticky header</div>
+    <div class="row" style="align-items:center">
+      <div class="box" style="width:180px">LOGO · FUE 20 YRS</div>
+      <div class="box" style="flex:1">Legacy · Milestones · Recognition · Research · Alumni · Gallery</div>
+      <div class="box" style="width:170px;border-style:solid;border-color:var(--accent);color:var(--accent)">EXPLORE THE STORY</div>
+    </div>
+    <p class="note">Celebration-branded bar. CTA is "Explore the story / Watch the film" — a discovery action, not "Apply". Anchors jump to the achievement sections.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>01</b> Hero — Anniversary</div>
+    <div class="box" style="min-height:320px;flex-direction:column;gap:14px;justify-content:center;padding:34px">
+      <div class="box" style="width:120px;height:120px;border-radius:50%">◎ 20 EMBLEM</div>
+      <div class="barline" style="height:34px;width:52%;margin-inline:auto"></div>
+      <div class="barline sh" style="margin-inline:auto"></div>
+      <div class="row" style="justify-content:center"><div class="box" style="width:190px;border-style:solid">EXPLORE 20 YEARS</div><div class="box" style="width:170px">WATCH THE FILM</div></div>
+    </div>
+    <p class="note">Centered, cinematic anniversary lockup: "20 Years of Impact · Faculty of Pharmacy", the anniversary emblem, faculty tagline, and celebratory sub-line (2006–2026). Discovery CTAs.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>02</b> Impact by the Numbers</div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="box" style="flex-direction:column;min-height:110px">NUMBER<br><span style="font-weight:400">achievement</span></div>
+      <div class="box" style="flex-direction:column;min-height:110px">NUMBER<br><span style="font-weight:400">achievement</span></div>
+      <div class="box" style="flex-direction:column;min-height:110px">NUMBER<br><span style="font-weight:400">achievement</span></div>
+      <div class="box" style="flex-direction:column;min-height:110px">NUMBER<br><span style="font-weight:400">achievement</span></div>
+    </div>
+    <p class="note">Animated count-up of cumulative 20-year impact: graduates, patents, publications, Top-2% years, partner countries, research labs. Reframed as legacy proof, not enrolment stats.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>03</b> Legacy Statement + Film</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div><h3 class="wt">Two Decades of Excellence</h3><div class="barline lg"></div><div class="barline lg"></div><div class="barline md"></div><div class="barline sh"></div></div>
+      <div class="box" style="min-height:220px">▶ 20-YEAR STORY FILM</div>
+    </div>
+    <p class="note">The faculty's story narrative + anniversary film. Warm, reflective tone celebrating the journey and mission.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>04</b> Milestone Timeline ★ signature</div>
+    <div class="tl"><span class="dot"></span><span class="seg2"></span><span class="dot"></span><span class="seg2"></span><span class="dot"></span><span class="seg2"></span><span class="dot"></span><span class="seg2"></span><span class="dot"></span></div>
+    <div class="row" style="margin-top:14px">
+      <div class="box" style="flex:1;flex-direction:column;min-height:96px">YEAR<br>milestone</div>
+      <div class="box" style="flex:1;flex-direction:column;min-height:96px">YEAR<br>milestone</div>
+      <div class="box" style="flex:1;flex-direction:column;min-height:96px">YEAR<br>milestone</div>
+      <div class="box" style="flex:1;flex-direction:column;min-height:96px">YEAR<br>milestone</div>
+      <div class="box" style="flex:1;flex-direction:column;min-height:96px">YEAR<br>milestone</div>
+    </div>
+    <p class="note">The heart of a 20-year retrospective: an animated vertical timeline of landmark years — founding, 2016 NAQAAE, patents (2015/2020), 2023 ACPE, Stanford Top-2% streak, journal in Q2, latest awards. Reveals as you scroll.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>05</b> Accreditation & Recognition</div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="box" style="min-height:150px;flex-direction:column">ICON<br>NAQAAE</div>
+      <div class="box" style="min-height:150px;flex-direction:column">ICON<br>ACPE 2033</div>
+      <div class="box" style="min-height:150px;flex-direction:column">ICON<br>RANKINGS</div>
+    </div>
+    <p class="note">Badge-style cards celebrating quality milestones and what they signal about the faculty's standing.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>06</b> Distinguished Faculty & Research</div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="box" style="min-height:130px;flex-direction:column">HONOR<br>Stanford Top 2%</div>
+      <div class="box" style="min-height:130px;flex-direction:column">HONOR<br>Patents</div>
+      <div class="box" style="min-height:130px;flex-direction:column">HONOR<br>Publications</div>
+    </div>
+    <div class="row" style="margin-top:14px"><div class="box" style="flex:1">AWARD CHIP</div><div class="box" style="flex:1">AWARD CHIP</div><div class="box" style="flex:1">AWARD CHIP</div></div>
+    <p class="note">Achievement-heavy showcase on navy: award-winning professors, Stanford Top-2% streak, PCT/national patents, high-impact journals (incl. Nature Microbiology), FJPS Q2. Chips list additional honors.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>07</b> Global Partnerships</div>
+    <div class="grid" style="grid-template-columns:1.4fr .9fr">
+      <div><h3 class="wt">World-Class Collaboration</h3><div class="barline lg"></div><div class="barline md"></div><div class="barline lg"></div></div>
+      <div class="box" style="min-height:150px">RANKING HIGHLIGHT</div>
+    </div>
+    <div class="row" style="margin-top:16px"><div class="box" style="flex:1;min-height:64px">LOGO</div><div class="box" style="flex:1;min-height:64px">LOGO</div><div class="box" style="flex:1;min-height:64px">LOGO</div><div class="box" style="flex:1;min-height:64px">LOGO</div><div class="box" style="flex:1;min-height:64px">LOGO</div></div>
+    <p class="note">UCC + international partners (UK, USA, UAE, Japan) framed as reach achieved over 20 years, with logo wall.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>08</b> Signature Achievement (spotlight)</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="box" style="min-height:200px">SPOTLIGHT IMAGE</div>
+      <div><h3 class="wt">What only we built</h3><div class="barline lg"></div><div class="barline md"></div><div class="barline lg"></div><div class="barline sh"></div></div>
+    </div>
+    <p class="note">The proudest, one-of-a-kind asset. Pharmacy = the on-campus FFIT training factory (unique in Egypt). Full-bleed accent band.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>09</b> Alumni Impact — 20 Years On</div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="box" style="min-height:170px;flex-direction:column">PHOTO<br>NAME · ROLE</div>
+      <div class="box" style="min-height:170px;flex-direction:column">PHOTO<br>NAME · ROLE</div>
+      <div class="box" style="min-height:170px;flex-direction:column">PHOTO<br>NAME · ROLE</div>
+      <div class="box" style="min-height:170px;flex-direction:column">PHOTO<br>NAME · ROLE</div>
+    </div>
+    <p class="note">Where 20 years of graduates now lead — founders, ministry directors, global-industry leaders, Forbes 30 Under 30. Cards with grad year, title, organisation.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="flag"><b>10</b> Gallery</div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)"><div class="box" style="min-height:120px">IMG</div><div class="box" style="min-height:120px">IMG</div><div class="box" style="min-height:120px">IMG</div><div class="box" style="min-height:120px">IMG</div></div>
+    <p class="note">Moments from 20 years — labs, the factory, conferences, graduations, student life. Lightbox slider.</p>
+  </div></section>
+
+  <section style="border:0"><div class="wrap">
+    <div class="flag"><b>11</b> Closing Celebration + Footer</div>
+    <div class="box" style="min-height:120px;flex-direction:column;border-style:solid;border-color:var(--accent);color:var(--accent)">"HERE'S TO THE NEXT 20 YEARS" — celebratory close</div>
+    <div class="row" style="margin-top:16px"><div class="box" style="flex:1.4;min-height:90px">FOOTER — logo + about</div><div class="box" style="flex:1;min-height:90px">LINKS</div><div class="box" style="flex:1;min-height:90px">CONTACT</div><div class="box" style="flex:1;min-height:90px">SOCIAL</div></div>
+    <p class="note">Warm anniversary sign-off (optional soft link to the wider FUE 20th campaign / share) instead of a lead-capture form. Then footer.</p>
+  </div></section>
+
+</div><!-- /wireframe -->
+
+
+<!-- ========================= STYLED PREVIEW ======================== -->
+<div class="pv">
+
+  <nav class="nav"><div class="wrap">
+    <div class="logo"><span class="mk">F</span> FUTURE UNIVERSITY IN EGYPT</div>
+    <ul>
+      <li><a href="#pv-about">Legacy</a></li>
+      <li><a href="#pv-time">Milestones</a></li>
+      <li><a href="#pv-accred">Recognition</a></li>
+      <li><a href="#pv-research">Research</a></li>
+      <li><a href="#pv-alum">Alumni</a></li>
+      <li><a href="#pv-gal">Gallery</a></li>
+    </ul>
+    <a class="cta" href="#pv-about">▶ Explore the Story</a>
+  </div></nav>
+
+  <header class="hero">
+    <div class="photo"></div><div class="rays"></div>
+    <div class="wrap">
+      <div class="emblem"><div class="yy">20<small>Years</small></div></div>
+      <div class="kick">2006 — 2026 · Two Decades of Excellence</div>
+      <h1>20 Years of Impact<span>Faculty of Pharmacy</span></h1>
+      <div class="years-line">"We prepare a pharmacist who makes a difference."</div>
+      <p class="tag">Two decades of scientific achievement, international recognition, and graduates shaping healthcare across the world.</p>
+      <div class="cta">
+        <a class="btn solid" href="#pv-time">Explore the Journey ▸</a>
+        <a class="btn ghost" href="#pv-about">▶ Watch the Film</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="cap">The Impact — By the Numbers</div>
+    <div class="wrap"><div class="row">
+      <div class="stat"><div class="n"><span data-count="20">0</span></div><div class="l">Years of pharmaceutical excellence</div></div>
+      <div class="stat"><div class="n"><span data-count="3">0</span></div><div class="l">Patents held by faculty (PCT &amp; national)</div></div>
+      <div class="stat"><div class="n"><span data-count="5">0</span></div><div class="l">Consecutive years in Stanford's Top 2% scientists</div></div>
+      <div class="stat"><div class="n"><span data-count="6">0</span></div><div class="l">Specialised research labs + training factory</div></div>
+    </div></div>
+  </section>
+
+  <section class="sec about" id="pv-about">
+    <div class="wrap"><div class="grid">
+      <div class="reveal">
+        <div class="eyebrow">Our Legacy</div>
+        <h2 class="h-sec">Two decades of <b>excellence</b></h2>
+        <p class="lead">Since 2006, the Faculty of Pharmacy at FUE has grown into a nationally and internationally recognised centre of pharmaceutical education and research — producing scientifically competent, globally competitive graduates who contribute to healthcare systems and industry worldwide.</p>
+      </div>
+      <div class="video reveal"><div class="play"></div><span class="txt">20-YEAR STORY FILM</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec timeline" id="pv-time">
+    <div class="wrap center"><div class="eyebrow">The Journey</div><h2 class="h-sec">Milestones that <b>shaped us</b></h2></div>
+    <div class="wrap"><div class="tl-track">
+      <div class="mile reveal"><div class="yr">2006</div><h4>Faculty founded</h4><p>The Faculty of Pharmacy opens its doors, committed to a patient-centred mission.</p></div>
+      <div class="mile reveal"><div class="yr">2015</div><h4>First international patent</h4><p>WIPO-published curcumin-based anticancer agents — early global research recognition.</p></div>
+      <div class="mile reveal"><div class="yr">2016</div><h4>NAQAAE accreditation</h4><p>National quality accreditation achieved — later renewed in 2022, valid to 2027.</p></div>
+      <div class="mile reveal"><div class="yr">2021</div><h4>Stanford Top 2% begins</h4><p>Faculty enter the world's top 2% of scientists — a streak that continues five years running.</p></div>
+      <div class="mile reveal"><div class="yr">2023</div><h4>ACPE international accreditation</h4><p>US ACPE accreditation valid to 2033 across all three programs — a landmark for the faculty.</p></div>
+      <div class="mile reveal"><div class="yr">2026</div><h4>20th anniversary</h4><p>Journal ranked Q2 with Springer Nature; alumni leading globally as we celebrate two decades.</p></div>
+    </div></div>
+  </section>
+
+  <section class="sec accred" id="pv-accred">
+    <div class="wrap center">
+      <div class="eyebrow">Accreditation & Recognition</div>
+      <h2 class="h-sec">Recognised at home <b>and worldwide</b></h2>
+      <div class="cards3" style="text-align:left">
+        <div class="card reveal"><div class="ic">EG</div><h4>NAQAAE</h4><div class="sub">Egypt · since 2016</div><p>National quality accreditation, renewed 2022 and valid to 2027 — recognised by all Egyptian employers and government bodies.</p></div>
+        <div class="card reveal"><div class="ic">US</div><h4>ACPE</h4><div class="sub">United States · valid to 2033</div><p>US pharmacy-education accreditation across all three programs — placing FUE Pharmacy among an elite global group.</p></div>
+        <div class="card reveal"><div class="ic">★</div><h4>Global Rankings</h4><div class="sub">Stanford · QS · THE</div><p>Faculty in the world's top 2% of scientists for five consecutive years; FUE ranked in QS &amp; THE world rankings and 216th globally in Pharmacology &amp; Toxicology.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec research" id="pv-research">
+    <div class="wrap">
+      <div class="center"><div class="eyebrow" style="color:var(--gold-2)">Faculty & Research</div><h2 class="h-sec">Minds that move <b>science forward</b></h2></div>
+      <div class="honors">
+        <div class="honor reveal"><div class="tagm">Global Recognition</div><h4>Stanford Top 2% Scientists</h4><p>Prof. Azza A. Mahmoud (Dean) &amp; Prof. Hanan El-Abhar — listed five consecutive years, 2021–2025.</p></div>
+        <div class="honor reveal"><div class="tagm">Innovation</div><h4>Patents &amp; Awards</h4><p>International PCT patents, Geneva Silver Medal, and the State Excellence Award in Advanced Technological Sciences (2024).</p></div>
+        <div class="honor reveal"><div class="tagm">Publishing</div><h4>High-Impact Research</h4><p>Published in Nature Microbiology, J. Controlled Release &amp; more; FJPS journal ranked Q2 (Web of Science, 2026).</p></div>
+      </div>
+      <div class="rband">
+        <span class="chip"><b>6</b> specialised research labs + Cell Culture Unit</span>
+        <span class="chip"><b>37</b> academic staff · <b>70+</b> publications by the Dean</span>
+        <span class="chip">Geneva International Innovations — <b>Silver Medal</b></span>
+        <span class="chip">ESMO, ACDIMA &amp; AADOCR research honors</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec part" id="pv-part">
+    <div class="wrap"><div class="grid">
+      <div class="reveal">
+        <div class="eyebrow">Global Reach</div>
+        <h2 class="h-sec">World-class <b>collaboration</b></h2>
+        <p class="lead">Over two decades the faculty has built partnerships across Ireland, the UK, USA, UAE and Japan — with University College Cork anchoring research exchange, visiting professors and internationally benchmarked curricula.</p>
+      </div>
+      <div class="rank reveal"><div class="big">#201–300</div><p>UCC — Shanghai Rankings (ARWU 2023)</p></div>
+    </div>
+      <div class="logos"><div class="lg">UCC</div><div class="lg">KCL</div><div class="lg">ST JOHN FISHER</div><div class="lg">GULF MEDICAL</div><div class="lg">KUMAMOTO</div></div>
+    </div>
+  </section>
+
+  <section class="sec diff" id="pv-diff">
+    <div class="wrap"><div class="grid">
+      <div class="shot reveal">FFIT TRAINING FACTORY</div>
+      <div class="reveal">
+        <span class="kicker">Our proudest achievement</span>
+        <h2 class="h-sec">An on-campus pharmaceutical <b style="color:var(--gold-2)">factory</b></h2>
+        <p class="lead" style="color:#f1e2df">The only training factory on a university campus in Egypt — built so students design, manufacture and market real pharmaceutical and cosmetic products before they graduate.</p>
+        <ul>
+          <li>Cold &amp; glycerin soap, lip care, lotions, hair &amp; bath products</li>
+          <li>Weekly field-education visits to real pharmaceutical plants</li>
+          <li>Advanced clinical-pharmacy simulation labs &amp; virtual dispensing</li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec alum" id="pv-alum">
+    <div class="wrap center">
+      <div class="eyebrow">20 Years of Impact</div>
+      <h2 class="h-sec">Where our <b>graduates lead</b></h2>
+      <div class="alum-grid" style="text-align:left">
+        <div class="person reveal"><div class="ph">PHOTO</div><div class="bd"><div class="yr">Class of 2019</div><h4>Dr. Ahmed Emad Eldin</h4><p>Founder, Green Pen · Forbes 30 Under 30</p></div></div>
+        <div class="person reveal"><div class="ph">PHOTO</div><div class="bd"><div class="yr">Class of 2012</div><h4>Dr. Amany Ismail Sabry</h4><p>Head, Health Economics &amp; Investment — Ministry of Health</p></div></div>
+        <div class="person reveal"><div class="ph">PHOTO</div><div class="bd"><div class="yr">Class of 2013</div><h4>Dr. Youhanna Basili</h4><p>Vice President, Hi-Pharm</p></div></div>
+        <div class="person reveal"><div class="ph">PHOTO</div><div class="bd"><div class="yr">Class of 2020</div><h4>Dr. Peter Samaan</h4><p>Co-Founder &amp; MD, Perfect Quality &amp; BAVAR Med</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gal" id="pv-gal">
+    <div class="wrap center">
+      <div class="eyebrow" style="color:var(--gold-2)">Gallery</div>
+      <h2 class="h-sec" style="color:#fff">Moments from <b style="color:var(--gold-2)">20 years</b></h2>
+      <div class="gal-grid" style="text-align:center">
+        <div class="g tall">LAB</div><div class="g wide">PHARMA FACTORY</div><div class="g">STUDENTS</div>
+        <div class="g">CONFERENCE</div><div class="g">SIMULATION</div><div class="g wide">GRADUATION</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec closing">
+    <div class="wrap">
+      <div class="serif">Here's to the next twenty.</div>
+      <h2 class="h-sec">A legacy still being written</h2>
+      <p class="lead center" style="color:#f3e7e2">Twenty years of impact — and a faculty just getting started. Join us in celebrating the journey of FUE Pharmacy.</p>
+      <a class="btn solid" href="#">Discover the FUE 20th Story ▸</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap"><div class="grid">
+      <div><h5>FUTURE UNIVERSITY IN EGYPT</h5><p style="font-size:13px;line-height:1.6">Faculty of Pharmacy · Celebrating 20 years of excellence in pharmaceutical education, research and healthcare innovation, 2006–2026.</p></div>
+      <div><h5>EXPLORE</h5><a href="#pv-time">Milestones</a><a href="#pv-research">Research</a><a href="#pv-part">Partnerships</a><a href="#pv-alum">Alumni</a></div>
+      <div><h5>CONTACT</h5><a href="#">New Cairo, Egypt</a><a href="#">info@fue.edu.eg</a><a href="#">+20 ...</a></div>
+      <div><h5>FOLLOW</h5><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+      <div class="bot">© 2026 Future University in Egypt · 20th Anniversary Campaign — Design mockup for review</div>
+    </div>
+  </footer>
+
+</div><!-- /preview -->
+
+<script>
+function setMode(m){
+  document.body.className='mode-'+m;
+  document.getElementById('btnWire').classList.toggle('on',m==='wire');
+  document.getElementById('btnPrev').classList.toggle('on',m==='preview');
+  if(m==='preview') setTimeout(initReveal,50);
+  window.scrollTo({top:0});
+}
+function setAccent(el,a,d,deep,soft){
+  const r=document.documentElement.style;
+  r.setProperty('--accent',a);r.setProperty('--accent-dark',d);r.setProperty('--accent-deep',deep);r.setProperty('--accent-soft',soft);
+  document.querySelectorAll('.sw').forEach(s=>s.classList.remove('on'));el.classList.add('on');
+}
+let io;
+function initReveal(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14});
+  document.querySelectorAll('.pv .reveal').forEach(el=>io.observe(el));
+  runCounters();
+}
+function runCounters(){
+  document.querySelectorAll('.pv [data-count]').forEach(el=>{
+    const target=+el.getAttribute('data-count');let cur=0;const step=Math.max(1,Math.round(target/40));
+    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur;},26);
+  });
+}
+</script>
+</body>
+</html>
